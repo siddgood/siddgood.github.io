@@ -1,0 +1,35 @@
+---
+import Page from '../../layouts/Page.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Page title={post.data.title} heading="Blog" accent="blog" description={post.data.description}
+  crumbs={[{ label: 'blog', href: '/blog' }, { label: post.data.title.toLowerCase() }]}>
+  <article>
+    <header>
+      <h2 class="title">{post.data.title}</h2>
+      <p class="meta muted"><time datetime={post.data.date.toISOString()}>{date}</time><span class="tag">{post.data.tag}</span></p>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+  <p class="back"><a href="/blog">← all posts</a></p>
+</Page>
+<style>
+  .title { font-size: 1.7rem; font-weight: 600; margin: 0; line-height: 1.25; }
+  .meta { font-size: 0.85rem; margin: 0.3rem 0 2rem; }
+  .prose :global(p) { margin: 0 0 1.1rem; }
+  .prose :global(h2) { font-size: 1.3rem; margin: 2.2rem 0 0.8rem; }
+  .prose :global(blockquote) { margin: 1.5rem 0; padding-left: 1.1rem; border-left: 2px solid var(--accent); color: var(--muted); font-style: italic; }
+  .prose :global(code) { font-family: var(--mono); font-size: 0.82em; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 3px; }
+  .prose :global(pre) { background: var(--code-bg); padding: 1rem; overflow-x: auto; border-radius: 4px; }
+  .prose :global(pre code) { background: none; padding: 0; }
+  .prose :global(img) { max-width: 100%; height: auto; }
+  .back { margin-top: 3rem; font-size: 0.9rem; }
+</style>

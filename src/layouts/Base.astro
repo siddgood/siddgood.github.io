@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  accent?: 'home' | 'research' | 'blog';
+}
+const { title, description = site.description, accent = 'home' } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400&family=Sacramento&display=swap"
+    />
+  </head>
+  <body data-accent={accent}>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode">dark</button>
+    <div class="wrap">
+      <slot />
+      <footer class="site">
+        <span>© {year} {site.name}</span>
+        <span><a href="/">home</a> · <a href="/research">research</a> · <a href="/blog">blog</a> · <a href="/rss.xml">rss</a></span>
+      </footer>
+    </div>
+    <script is:inline>
+      (() => {
+        const btn = document.querySelector('.theme-toggle');
+        const root = document.documentElement;
+        const label = () => (btn.textContent = root.dataset.theme === 'dark' ? 'light' : 'dark');
+        label();
+        btn.addEventListener('click', () => {
+          root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('theme', root.dataset.theme);
+          label();
+        });
+      })();
+    </script>
+  </body>
+</html>

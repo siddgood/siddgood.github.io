@@ -1,0 +1,50 @@
+# Personal website
+
+A small static site built with [Astro](https://astro.build): an About/home page, a Research & Projects page, and a Markdown blog with RSS. Light mode uses an off-white background; dark mode follows the visitor's system setting and has a toggle in the top-right corner.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # outputs static files to dist/
+```
+
+## Where to edit things
+
+| What | File |
+| --- | --- |
+| Name, contact links, CV path, home-page updates | `src/data/site.ts` |
+| Bio paragraphs | `src/pages/index.astro` |
+| Papers and projects | `src/data/projects.ts` |
+| Blog posts (one Markdown file each) | `src/content/blog/` |
+| Colors, fonts, light/dark palettes | `src/styles/global.css` |
+| Home-page drawing | `src/components/Illustration.astro` (or swap in your own image from `public/`) |
+| CV | put it at `public/cv.pdf` |
+| Your domain (for RSS) | `astro.config.mjs` → `site` |
+
+Each page has its own accent color (gold for home, teal for research, olive for the blog), set in `global.css`.
+
+## Fonts
+
+Crimson Pro (body), Sacramento (script titles) and IBM Plex Mono (small bracketed links), all from Google Fonts.
+
+## New blog post
+
+Create `src/content/blog/my-post.md`:
+
+```md
+---
+title: my post
+date: 2026-12-20
+tag: essay        # anything: essay, guide, note...
+description: optional one-liner for RSS
+draft: false      # true hides it
+---
+
+Write here.
+```
+
+## Deploying
+
+Every push to `main` builds the site and publishes it to GitHub Pages via `.github/workflows/deploy.yml`. In the repo's Settings → Pages, the source must be set to "GitHub Actions".

@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro';
+import ItemList from '../components/ItemList.astro';
+import { research, projects } from '../data/projects';
+---
+<Page title="Research" heading="Research" accent="research" description="Research and projects.">
+  <h2>Papers</h2>
+  <ItemList items={research} />
+  <h2>Projects</h2>
+  <ItemList items={projects} />
+</Page>

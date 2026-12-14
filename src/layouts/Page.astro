@@ -1,0 +1,32 @@
+---
+import Base from './Base.astro';
+interface Props {
+  title: string;
+  heading?: string;
+  subtitle?: string;
+  accent: 'home' | 'research' | 'blog';
+  description?: string;
+  crumbs?: { label: string; href?: string }[];
+}
+const { title, heading = title, subtitle, accent, description, crumbs = [{ label: title.toLowerCase() }] } = Astro.props;
+---
+<Base title={title} accent={accent} description={description}>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">home</a>
+    {crumbs.map((c) => (
+      <>
+        <span>/</span>
+        {c.href ? <a href={c.href}>{c.label}</a> : c.label}
+      </>
+    ))}
+  </nav>
+  <header class="page-head">
+    <h1 class="script">{heading}<span class="dot">.</span></h1>
+    {subtitle && <p class="sub muted">{subtitle}</p>}
+  </header>
+  <slot />
+</Base>
+<style>
+  .page-head { margin-bottom: 2.25rem; }
+  .sub { margin: 1rem 0 0 0.2rem; font-size: 0.95rem; }
+</style>

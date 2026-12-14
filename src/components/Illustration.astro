@@ -1,0 +1,39 @@
+---
+// Placeholder line drawing (original). Replace with your own art/photo:
+// put an image in public/ and swap this component for an <img>.
+---
+<svg class="illo" viewBox="0 0 260 240" role="img" aria-label="A desk with a lamp, an open notebook, a mug and a small plant">
+  <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- desk -->
+    <path d="M14 196 H246" />
+    <path d="M30 196 V232 M230 196 V232" opacity=".55" />
+    <!-- lamp -->
+    <path d="M58 194 h34" />
+    <path d="M75 194 L64 132 L104 96" />
+    <circle cx="64" cy="132" r="3.2" fill="var(--paper)" />
+    <circle cx="104" cy="96" r="3.2" fill="var(--paper)" />
+    <path d="M104 96 l26 6 l-8 22 z" fill="var(--glow)" />
+    <path d="M126 113 l38 70" opacity=".25" stroke-dasharray="2 5" />
+    <path d="M118 120 l8 62" opacity=".25" stroke-dasharray="2 5" />
+    <!-- notebook -->
+    <path d="M112 192 q24 -10 48 0 q24 -10 48 0 l-4 -40 q-22 -8 -44 2 q-22 -10 -44 -2 z" fill="var(--paper)" />
+    <path d="M160 192 V154" />
+    <path d="M122 164 q16 -5 30 0 M122 172 q16 -5 30 0 M122 180 q12 -4 22 0" opacity=".6" />
+    <path d="M168 164 q16 -5 30 0 M168 172 q10 -4 18 0" opacity=".6" />
+    <!-- mug -->
+    <path d="M214 194 v-28 h22 v28 q-11 4 -22 0 z" fill="var(--paper)" />
+    <path d="M236 172 q10 0 9 9 q-1 7 -9 7" />
+    <path d="M220 158 q-4 -6 1 -11 q4 -5 -1 -10 M229 158 q-4 -6 1 -11 q4 -5 -1 -10" opacity=".5" />
+    <!-- plant -->
+    <path d="M24 194 l3 -20 h22 l3 20 z" fill="var(--paper)" />
+    <path d="M38 174 q-2 -22 -14 -36 M38 174 q2 -26 16 -42 M38 174 q0 -18 -2 -30" />
+    <path d="M24 138 q-8 -4 -6 -12 q8 2 6 12 z M54 132 q2 -9 10 -10 q0 9 -10 10 z M36 144 q-6 -6 -2 -13 q6 5 2 13 z M31 156 q-9 -1 -11 -8 q8 0 11 8 z M45 152 q6 -6 12 -4 q-4 7 -12 4 z" fill="var(--leaf)" />
+  </g>
+  <!-- little sparkles -->
+  <g fill="currentColor" opacity=".55">
+    <circle cx="180" cy="70" r="1.6" /><circle cx="200" cy="52" r="1.1" /><circle cx="160" cy="44" r="1.3" />
+  </g>
+</svg>
+<style>
+  .illo { width: 100%; height: auto; color: var(--accent); --glow: color-mix(in srgb, var(--accent) 25%, var(--paper)); --leaf: color-mix(in srgb, #8f9a4c 40%, var(--paper)); }
+</style>

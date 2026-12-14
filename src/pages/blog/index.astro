@@ -1,0 +1,35 @@
+---
+import Page from '../../layouts/Page.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const fmt = (d: Date) => `${d.getUTCFullYear()} ${d.getUTCMonth() + 1} ${d.getUTCDate()}`;
+---
+<Page title="Blog" heading="Blog" subtitle="thoughts, notes & guides" accent="blog" crumbs={[{ label: 'blog' }]}>
+  <div class="box">
+    <ul class="posts">
+      {posts.map((p) => (
+        <li>
+          <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+          <span class="tag">{p.data.tag}</span>
+          <span class="leader" aria-hidden="true"></span>
+          <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="brackets rss"><a href="/rss.xml">RSS</a></p>
+</Page>
+<style>
+  .box { border: 1px solid var(--muted); padding: 1.4rem 1.6rem; }
+  .posts { list-style: none; margin: 0; padding: 0; }
+  .posts li { display: flex; align-items: baseline; padding: 0.12rem 0; }
+  .posts a { color: var(--ink); text-decoration-color: var(--ink); }
+  .posts a:hover { color: var(--accent); }
+  .leader { flex: 1; border-bottom: 1px dotted var(--rule); margin: 0 0.75rem; transform: translateY(-0.3em); min-width: 1rem; }
+  time { font-size: 0.78rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rss { margin-top: 1rem; }
+  @media (max-width: 640px) { .box { padding: 1rem; } .posts li { flex-wrap: wrap; } .leader { display: none; } time { width: 100%; color: var(--muted); } }
+</style>

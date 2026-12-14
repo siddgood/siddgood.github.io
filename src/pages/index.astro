@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Illustration from '../components/Illustration.astro';
+import Divider from '../components/Divider.astro';
+import { site, updates } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+<Base accent="home">
+  <header class="top">
+    <h1 class="script">{site.name}<span class="dot">.</span></h1>
+    <nav class="nav">
+      <a href={site.cv}>CV</a><span class="sep">/</span><a href="/research">research</a><span class="sep">/</span><a href="/blog">blog</a>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <div class="art"><Illustration /></div>
+    <div class="about">
+      <div class="brackets">
+        {site.links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </div>
+      <p>
+        Hi! I'm {site.shortName}. This is a placeholder bio: one or two sentences on what you do and where,
+        and the people you work with or learn from, <a href="#">linked like this</a>.
+      </p>
+      <p>
+        A sentence on the questions you find most interesting, or the kinds of things you like to build.
+        Keep it short; the research and blog pages carry the detail.
+      </p>
+      <p>
+        Outside of work I enjoy a few hobbies, listed here with a <a href="/blog">link</a> or two.
+        Feel free to reach out!
+      </p>
+    </div>
+  </section>
+
+  <Divider />
+
+  <section>
+    <h2>Updates</h2>
+    <ul class="updates">
+      {updates.map((u) => (
+        <li><span class="when">{u.when}</span><span class="what" set:html={u.html} /></li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Recent writing</h2>
+    <ul class="recent">
+      {posts.map((p) => (
+        <li><a href={`/blog/${p.id}/`}>{p.data.title}</a><span class="tag">{p.data.tag}</span><span class="date muted">{fmt(p.data.date)}</span></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .nav { font-size: 0.85rem; padding-bottom: 0.6rem; }
+  .nav a { color: var(--ink); }
+  .nav a:hover { color: var(--accent); }
+  .sep { color: var(--accent); margin: 0 0.55rem; }
+  .intro { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 2.25rem; align-items: center; }
+  .about .brackets { justify-content: center; margin-bottom: 0.9rem; }
+  .about p { margin: 0 0 0.85rem; }
+  .updates, .recent { list-style: none; padding: 0; margin: 0; }
+  .updates li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 0.2rem 0; }
+  .when { font-size: 0.8rem; color: var(--muted); padding-top: 0.2rem; }
+  .recent li { display: flex; align-items: baseline; gap: 0.25rem; padding: 0.15rem 0; }
+  .recent .date { margin-left: auto; font-size: 0.8rem; white-space: nowrap; padding-left: 1rem; }
+  @media (max-width: 640px) {
+    .intro { grid-template-columns: 1fr; }
+    .art { max-width: 260px; margin: 0 auto; }
+    .updates li { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
