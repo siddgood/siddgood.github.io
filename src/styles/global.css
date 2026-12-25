@@ -7,7 +7,7 @@
   --accent: #b5862f; /* each page overrides this */
   color-scheme: light;
   --serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
-  --display: 'Redaction 35', 'Source Serif 4', Georgia, serif;
+  --display: 'Redaction 20', 'Source Serif 4', Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 }
 body[data-accent='home'] { --accent: #b5862f; }

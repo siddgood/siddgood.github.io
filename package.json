@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
-    "@fontsource/redaction-35": "^5.3.2",
+    "@fontsource/redaction-20": "^5.3.2",
     "astro": "^7.5.1"
   }
 }
