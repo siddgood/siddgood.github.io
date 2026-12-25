@@ -5,10 +5,9 @@ export const site = {
   description: 'Personal website: about, projects & research, and a blog.',
   cv: '/cv.pdf', // drop your CV into public/cv.pdf
   links: [
-    { label: 'Email', href: 'mailto:you@example.com' },
+    { label: 'Email', href: 'mailto:sidd.kumaran@berkeley.edu' },
     { label: 'GitHub', href: 'https://github.com/siddgood' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-    { label: 'Scholar', href: 'https://scholar.google.com/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/siddkumaran/' },
   ],
 };
 
