@@ -90,6 +90,19 @@ h2 { font-weight: 500; font-size: 1.3rem; margin: 2.75rem 0 1rem; }
 footer.site { margin-top: 4rem; font-size: 0.8rem; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 footer.site a { color: var(--muted); }
 
+/* Page changes, except to blog posts (data-plain): a thin loading bar, then content rises in one row after another.
+   --i is a row's place in the order; late rows share a delay so nothing lags. */
+.load-bar {
+  position: fixed; inset: 0 0 auto; height: 3px; z-index: 10; pointer-events: none;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not([data-plain]) .rise { animation: rise 0.55s ease-out backwards; animation-delay: calc(min(var(--i, 0), 9) * 55ms); }
+  .appear { animation: appear 0.55s ease-out backwards; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes appear { from { opacity: 0; } }
+
 @media (max-width: 640px) {
   .wrap { padding-top: 3.25rem; }
   .display { font-size: 48px; }

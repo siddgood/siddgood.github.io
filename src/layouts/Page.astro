@@ -6,12 +6,13 @@ interface Props {
   subtitle?: string;
   accent: 'home' | 'research' | 'blog';
   description?: string;
+  plain?: boolean;
   crumbs?: { label: string; href?: string }[];
 }
-const { title, heading = title, subtitle, accent, description, crumbs = [{ label: title.toLowerCase() }] } = Astro.props;
+const { title, heading = title, subtitle, accent, description, plain, crumbs = [{ label: title.toLowerCase() }] } = Astro.props;
 ---
-<Base title={title} accent={accent} description={description}>
-  <nav class="crumbs" aria-label="Breadcrumb">
+<Base title={title} accent={accent} description={description} plain={plain}>
+  <nav class="crumbs rise" aria-label="Breadcrumb">
     <a href="/">home</a>
     {crumbs.map((c) => (
       <>
@@ -20,7 +21,7 @@ const { title, heading = title, subtitle, accent, description, crumbs = [{ label
       </>
     ))}
   </nav>
-  <header class="page-head">
+  <header class="page-head rise">
     <h1 class="display">{heading}<span class="dot">.</span></h1>
     {subtitle && <p class="sub muted">{subtitle}</p>}
   </header>

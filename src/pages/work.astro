@@ -4,8 +4,8 @@ import ItemList from '../components/ItemList.astro';
 import { research, projects } from '../data/projects';
 ---
 <Page title="Selected work" heading="Selected work" accent="research" description="Research and projects.">
-  <h2>Research</h2>
-  <ItemList items={research} />
-  <h2>Projects</h2>
-  <ItemList items={projects} />
+  <h2 class="rise" style="--i: 1">Research</h2>
+  <ItemList items={research} start={2} />
+  <h2 class="rise" style="--i: 3">Projects</h2>
+  <ItemList items={projects} start={4} />
 </Page>

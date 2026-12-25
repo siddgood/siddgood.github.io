@@ -1,11 +1,11 @@
 ---
 import type { Item } from '../data/projects';
-interface Props { items: Item[] }
-const { items } = Astro.props;
+interface Props { items: Item[]; start?: number }
+const { items, start = 1 } = Astro.props;
 ---
 <ul class="items">
-  {items.map((it) => (
-    <li>
+  {items.map((it, i) => (
+    <li class="rise" style={`--i: ${start + i}`}>
       <div class="title">{it.href ? <a href={it.href}>{it.title}</a> : it.title}</div>
       {it.people && <div class="people" set:html={it.people} />}
       {it.blurb && <p class="blurb">{it.blurb}</p>}
