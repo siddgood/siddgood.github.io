@@ -27,7 +27,7 @@ Each page has its own accent color (gold for home, teal for research, olive for 
 
 ## Fonts
 
-Source Serif 4 (body) and IBM Plex Mono (small bracketed links) from Google Fonts, and Redaction 20 (titles), self-hosted through `@fontsource/redaction-20`.
+Newsreader (body) and IBM Plex Mono (small bracketed links) from Google Fonts, and Redaction 20 (titles), self-hosted through `@fontsource/redaction-20`.
 
 ## New blog post
 
