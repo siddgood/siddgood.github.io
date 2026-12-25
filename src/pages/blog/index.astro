@@ -7,7 +7,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 );
 const fmt = (d: Date) => `${d.getUTCFullYear()} ${d.getUTCMonth() + 1} ${d.getUTCDate()}`;
 ---
-<Page title="Blog" heading="Blog" subtitle="thoughts, notes & guides" accent="blog" crumbs={[{ label: 'blog' }]}>
+<Page title="Blog" heading="Blog" accent="blog" crumbs={[{ label: 'blog' }]}>
   <div class="box">
     <ul class="posts">
       {posts.map((p) => (
