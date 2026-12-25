@@ -50,7 +50,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: var(--text-size, 18px);
+  font-size: var(--text-size, 17px);
   line-height: 1.55;
   transition: background-color 0.2s, color 0.2s;
 }

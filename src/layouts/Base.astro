@@ -43,7 +43,7 @@ const year = new Date().getFullYear();
     <div class="controls">
       <div class="size-switch" role="group" aria-label="Text size">
         {[['16', 'Small'], ['17', 'Medium'], ['18', 'Large']].map(([n, name]) => (
-          <button type="button" data-size={n} aria-label={`${name} text`} title={`${name} text`} aria-pressed={n === '18' ? 'true' : 'false'}>A</button>
+          <button type="button" data-size={n} aria-label={`${name} text`} title={`${name} text`} aria-pressed={n === '17' ? 'true' : 'false'}>A</button>
         ))}
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle dark mode">dark</button>
@@ -61,7 +61,7 @@ const year = new Date().getFullYear();
         const root = document.documentElement;
         const sizes = document.querySelectorAll('.size-switch button');
         const mark = (size) => sizes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.size === size)));
-        mark(localStorage.getItem('textSize') || '18');
+        mark(localStorage.getItem('textSize') || '17');
         sizes.forEach((b) =>
           b.addEventListener('click', () => {
             root.style.setProperty('--text-size', `${b.dataset.size}px`);
