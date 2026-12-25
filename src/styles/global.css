@@ -1,9 +1,9 @@
 :root {
   --ink: #1d1b19;
   --muted: #6f6a63;
-  --rule: #d9d4cc;
-  --paper: #f8f5ee; /* off-white */
-  --code-bg: #efebe2;
+  --rule: #d2ccbf;
+  --paper: #f2ede2; /* off-white */
+  --code-bg: #e8e2d4;
   --accent: #b5862f; /* each page overrides this */
   color-scheme: light;
   --serif: 'Crimson Pro', 'Iowan Old Style', Georgia, serif;
