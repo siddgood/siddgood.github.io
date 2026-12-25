@@ -1,6 +1,22 @@
-<svg class="divider" viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 7 q7.5 -6 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke" />
+---
+// A row of pixels that fades toward the ends, with a few strays above and below.
+const above = [30, 37, 42, 47, 70, 71, 75, 83, 84];
+const below = [16, 41, 53, 69, 76, 96];
+---
+<svg class="divider" width="100%" height="19" aria-hidden="true">
+  <defs>
+    <pattern id="pixels" width="7" height="19" patternUnits="userSpaceOnUse">
+      <rect y="7" width="5" height="5" fill="currentColor" />
+    </pattern>
+  </defs>
+  <rect width="100%" height="19" fill="url(#pixels)" />
+  {above.map((x) => <rect x={`${x}%`} y="0" width="5" height="5" fill="currentColor" opacity="0.5" />)}
+  {below.map((x) => <rect x={`${x}%`} y="14" width="5" height="5" fill="currentColor" opacity="0.5" />)}
 </svg>
 <style>
-  .divider { display: block; width: 100%; height: 14px; color: var(--accent); opacity: 0.55; margin: 3rem 0 0.5rem; }
+  .divider {
+    display: block; color: var(--accent); margin: 3rem 0 0.5rem;
+    -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.15));
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.15));
+  }
 </style>
