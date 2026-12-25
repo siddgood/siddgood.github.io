@@ -10,7 +10,7 @@ export type Item = {
 export const research: Item[] = [
   {
     title: 'A Placeholder Paper Title About Something Interesting',
-    people: '<b>Sidd Placeholder</b>, Co Author, Another Author',
+    people: '<b>Sidd Kumaran</b>, Co Author, Another Author',
     venue: 'Under review',
     links: [
       { label: 'Paper', href: '#' },
@@ -19,7 +19,7 @@ export const research: Item[] = [
   },
   {
     title: 'Another Study, With a Slightly Longer Title for Testing Wrapping',
-    people: 'First Author, <b>Sidd Placeholder</b>',
+    people: 'First Author, <b>Sidd Kumaran</b>',
     venue: 'Workshop 2026',
     links: [{ label: 'Paper', href: '#' }],
   },

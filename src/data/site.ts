@@ -1,6 +1,6 @@
 // Everything personal lives here (and in projects.ts / the blog folder).
 export const site = {
-  name: 'Sidd Placeholder',
+  name: 'Sidd Kumaran',
   shortName: 'Sidd',
   description: 'Personal website: about, projects & research, and a blog.',
   cv: '/cv.pdf', // drop your CV into public/cv.pdf
