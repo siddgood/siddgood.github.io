@@ -27,7 +27,7 @@ Each page has its own accent color (gold for home, teal for research, olive for 
 
 ## Fonts
 
-Crimson Pro (body), Sacramento (script titles) and IBM Plex Mono (small bracketed links), all from Google Fonts.
+Source Serif 4 (body) and IBM Plex Mono (small bracketed links) from Google Fonts, and Redaction 35 (titles), self-hosted through `@fontsource/redaction-35`.
 
 ## New blog post
 
