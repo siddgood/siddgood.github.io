@@ -28,6 +28,8 @@ const year = new Date().getFullYear();
         const saved = localStorage.getItem('theme');
         const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        const size = localStorage.getItem('textSize');
+        if (['16', '17', '18'].includes(size)) document.documentElement.style.setProperty('--text-size', `${size}px`);
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,7 +40,14 @@ const year = new Date().getFullYear();
     />
   </head>
   <body data-accent={accent}>
-    <button class="theme-toggle" type="button" aria-label="Toggle dark mode">dark</button>
+    <div class="controls">
+      <div class="size-switch" role="group" aria-label="Text size">
+        {[['16', 'Small'], ['17', 'Medium'], ['18', 'Large']].map(([n, name]) => (
+          <button type="button" data-size={n} aria-label={`${name} text`} title={`${name} text`} aria-pressed={n === '18' ? 'true' : 'false'}>A</button>
+        ))}
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">dark</button>
+    </div>
     <div class="wrap">
       <slot />
       <footer class="site">
@@ -50,6 +59,16 @@ const year = new Date().getFullYear();
       (() => {
         const btn = document.querySelector('.theme-toggle');
         const root = document.documentElement;
+        const sizes = document.querySelectorAll('.size-switch button');
+        const mark = (size) => sizes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.size === size)));
+        mark(localStorage.getItem('textSize') || '18');
+        sizes.forEach((b) =>
+          b.addEventListener('click', () => {
+            root.style.setProperty('--text-size', `${b.dataset.size}px`);
+            localStorage.setItem('textSize', b.dataset.size);
+            mark(b.dataset.size);
+          }),
+        );
         const label = () => (btn.textContent = root.dataset.theme === 'dark' ? 'light' : 'dark');
         label();
         btn.addEventListener('click', () => {
