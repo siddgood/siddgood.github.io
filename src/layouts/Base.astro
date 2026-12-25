@@ -8,8 +8,9 @@ interface Props {
   title?: string;
   description?: string;
   accent?: 'home' | 'research' | 'blog';
+  plain?: boolean; // open without the page transition
 }
-const { title, description = site.description, accent = 'home' } = Astro.props;
+const { title, description = site.description, accent = 'home', plain = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 ---
 <!doctype html>
@@ -45,7 +46,7 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Newsreader:ital,wght@0,400..600;1,400&display=swap"
     />
   </head>
-  <body data-accent={accent}>
+  <body data-accent={accent} data-plain={plain ? '' : undefined}>
     <div class="load-bar" aria-hidden="true" transition:persist="load-bar"></div>
     <div class="controls" transition:persist="controls">
       <div class="size-switch" role="group" aria-label="Text size">
@@ -89,9 +90,10 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       const bar = () => document.querySelector<HTMLElement>('.load-bar');
       let loading = false;
-      document.addEventListener('astro:before-preparation', () => {
+      document.addEventListener('astro:before-preparation', (event) => {
         const el = bar();
-        if (!el || reduced.matches) return;
+        const toPost = /^\/blog\/[^/]/.test(event.to.pathname); // posts open plainly
+        if (!el || reduced.matches || toPost) return;
         loading = true;
         el.getAnimations().forEach((a) => a.cancel());
         el.animate(
