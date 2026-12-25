@@ -1,6 +1,7 @@
 ---
 import '@fontsource/redaction-20/400.css';
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import { site } from '../data/site';
 
 interface Props {
@@ -12,7 +13,7 @@ const { title, description = site.description, accent = 'home' } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -24,13 +25,19 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <script is:inline>
       (() => {
-        const saved = localStorage.getItem('theme');
-        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        const size = localStorage.getItem('textSize');
-        if (['16', '17', '18'].includes(size)) document.documentElement.style.setProperty('--text-size', `${size}px`);
+        const applySettings = () => {
+          const saved = localStorage.getItem('theme');
+          const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          const size = localStorage.getItem('textSize');
+          if (['16', '17', '18'].includes(size)) document.documentElement.style.setProperty('--text-size', `${size}px`);
+        };
+        applySettings();
+        // A page change resets the attributes on <html>, so put them back before the new page is drawn.
+        document.addEventListener('astro:after-swap', applySettings);
       })();
     </script>
+    <ClientRouter />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -39,7 +46,8 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
     />
   </head>
   <body data-accent={accent}>
-    <div class="controls">
+    <div class="load-bar" aria-hidden="true" transition:persist="load-bar"></div>
+    <div class="controls" transition:persist="controls">
       <div class="size-switch" role="group" aria-label="Text size">
         {[['16', 'Small'], ['17', 'Medium'], ['18', 'Large']].map(([n, name]) => (
           <button type="button" data-size={n} aria-label={`${name} text`} title={`${name} text`} aria-pressed={n === '17' ? 'true' : 'false'}>A</button>
@@ -49,7 +57,7 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
     </div>
     <div class="wrap">
       <slot />
-      <footer class="site">
+      <footer class="site rise" style="--i: 6">
         <span><a href="/">home</a> · <a href="/work">selected work</a> · <a href="/blog">blog</a> · <a href="/rss.xml">rss</a></span>
       </footer>
     </div>
@@ -75,6 +83,37 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
           label();
         });
       })();
+    </script>
+    <script>
+      // Loading bar: creeps along while the next page loads, then fills and fades.
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const bar = () => document.querySelector<HTMLElement>('.load-bar');
+      let loading = false;
+      document.addEventListener('astro:before-preparation', () => {
+        const el = bar();
+        if (!el || reduced.matches) return;
+        loading = true;
+        el.getAnimations().forEach((a) => a.cancel());
+        el.animate(
+          [{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'scaleX(0.9)', opacity: 1 }],
+          { duration: 4000, easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)', fill: 'forwards' },
+        );
+      });
+      document.addEventListener('astro:page-load', () => {
+        const el = bar();
+        if (!el || !loading) return;
+        loading = false;
+        const from = getComputedStyle(el).transform;
+        el.getAnimations().forEach((a) => a.cancel());
+        el.animate(
+          [
+            { transform: from, opacity: 1, easing: 'ease-out' },
+            { transform: 'scaleX(1)', opacity: 1, offset: 0.55 },
+            { transform: 'scaleX(1)', opacity: 0 },
+          ],
+          { duration: 450 },
+        );
+      });
     </script>
   </body>
 </html>

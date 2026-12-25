@@ -10,14 +10,14 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 ---
 <Base accent="home">
-  <header class="top">
+  <header class="top rise">
     <h1 class="display">{site.name}<span class="dot">.</span></h1>
     <nav class="nav">
-      <a href={site.cv}>CV</a><span class="sep">/</span><a href="/work">selected work</a><span class="sep">/</span><a href="/blog">blog</a>
+      <a href={site.cv} data-astro-reload data-astro-prefetch="false">CV</a><span class="sep">/</span><a href="/work">selected work</a><span class="sep">/</span><a href="/blog">blog</a>
     </nav>
   </header>
 
-  <section class="intro">
+  <section class="intro rise" style="--i: 1">
     <div class="about">
       <div class="brackets">
         {site.links.map((l) => <a href={l.href}>{l.label}</a>)}
@@ -37,22 +37,22 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
     </div>
   </section>
 
-  <Divider />
+  <div class="rise" style="--i: 2"><Divider /></div>
 
   <section>
-    <h2>Updates</h2>
+    <h2 class="rise" style="--i: 3">Updates</h2>
     <ul class="updates">
-      {updates.map((u) => (
-        <li><span class="when">{u.when}</span><span class="what" set:html={u.html} /></li>
+      {updates.map((u, i) => (
+        <li class="rise" style={`--i: ${i + 4}`}><span class="when">{u.when}</span><span class="what" set:html={u.html} /></li>
       ))}
     </ul>
   </section>
 
   <section>
-    <h2>Recent writing</h2>
+    <h2 class="rise" style="--i: 5">Recent writing</h2>
     <ul class="recent">
-      {posts.map((p) => (
-        <li><a href={`/blog/${p.id}/`}>{p.data.title}</a><span class="tag">{p.data.tag}</span><span class="date muted">{fmt(p.data.date)}</span></li>
+      {posts.map((p, i) => (
+        <li class="rise" style={`--i: ${i + 6}`}><a href={`/blog/${p.id}/`}>{p.data.title}</a><span class="tag">{p.data.tag}</span><span class="date muted">{fmt(p.data.date)}</span></li>
       ))}
     </ul>
   </section>
