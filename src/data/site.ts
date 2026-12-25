@@ -14,7 +14,7 @@ export const site = {
 // Dated updates shown on the home page, newest first.
 export const updates: { when: string; html: string }[] = [
   { when: 'December 2026', html: 'Launched this website. Hello, world!' },
-  { when: 'October 2026', html: 'Shipped <a href="/research">Project Two</a>, a placeholder for something you built.' },
+  { when: 'October 2026', html: 'Shipped <a href="/work">Project Two</a>, a placeholder for something you built.' },
   { when: 'June 2026', html: 'Started a new role at <a href="#">Somewhere Interesting</a>.' },
   { when: 'May 2025', html: 'Graduated with a degree in a field you care about.' },
 ];
