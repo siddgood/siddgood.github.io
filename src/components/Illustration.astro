@@ -1,105 +1,39 @@
 ---
-// Original line drawing of a desk setup. Hover (or tap) turns it into pixels.
+// Placeholder line drawing (original). Replace with your own art/photo:
+// put an image in public/ and swap this component for an <img>.
 ---
-<div class="illo-wrap">
-<svg class="illo" viewBox="0 70 320 170" role="img" aria-label="A desk with a plant, a lamp, a laptop, headphones and a mug">
+<svg class="illo" viewBox="0 0 260 240" role="img" aria-label="A desk with a lamp, an open notebook, a mug and a small plant">
   <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <!-- desk -->
-    <path d="M10 196 H310" />
-    <path d="M26 196 V232 M294 196 V232" opacity=".55" />
-    <!-- plant -->
-    <path d="M18 194 l3 -20 h22 l3 20 z" fill="var(--paper)" />
-    <path d="M32 174 q-2 -22 -14 -36 M32 174 q2 -26 16 -42 M32 174 q0 -18 -2 -30" />
-    <path d="M18 138 q-8 -4 -6 -12 q8 2 6 12 z M48 132 q2 -9 10 -10 q0 9 -10 10 z M30 144 q-6 -6 -2 -13 q6 5 2 13 z M25 156 q-9 -1 -11 -8 q8 0 11 8 z M39 152 q6 -6 12 -4 q-4 7 -12 4 z" fill="var(--leaf)" />
+    <path d="M14 196 H246" />
+    <path d="M30 196 V232 M230 196 V232" opacity=".55" />
     <!-- lamp -->
-    <path d="M52 194 h34" />
-    <path d="M69 194 L58 132 L98 96" />
-    <circle cx="58" cy="132" r="3.2" fill="var(--paper)" />
-    <circle cx="98" cy="96" r="3.2" fill="var(--paper)" />
-    <path d="M98 96 l26 6 l-8 22 z" fill="var(--glow)" />
-    <path d="M123 112 l13 24 M115 121 l1 62" opacity=".25" stroke-dasharray="2 5" />
-    <!-- laptop -->
-    <rect x="126" y="138" width="84" height="52" rx="4" fill="var(--paper)" />
-    <rect x="131" y="143" width="74" height="42" rx="1.5" fill="var(--glow)" />
-    <path d="M114 190 h108 l-4 5 h-100 z" fill="var(--paper)" />
-    <path d="M138 152 l5 4 l-5 4 M148 161 h10" />
-    <path d="M138 170 h26 M170 170 h18 M144 177 h34" opacity=".6" />
-    <!-- headphones on a stand -->
-    <path d="M230 195 h28 M244 195 V151" />
-    <path d="M229 172 V163 a15 16 0 0 1 30 0 V172" />
-    <rect x="224" y="168" width="10" height="18" rx="4" fill="var(--glow)" />
-    <rect x="254" y="168" width="10" height="18" rx="4" fill="var(--glow)" />
+    <path d="M58 194 h34" />
+    <path d="M75 194 L64 132 L104 96" />
+    <circle cx="64" cy="132" r="3.2" fill="var(--paper)" />
+    <circle cx="104" cy="96" r="3.2" fill="var(--paper)" />
+    <path d="M104 96 l26 6 l-8 22 z" fill="var(--glow)" />
+    <path d="M126 113 l38 70" opacity=".25" stroke-dasharray="2 5" />
+    <path d="M118 120 l8 62" opacity=".25" stroke-dasharray="2 5" />
+    <!-- notebook -->
+    <path d="M112 192 q24 -10 48 0 q24 -10 48 0 l-4 -40 q-22 -8 -44 2 q-22 -10 -44 -2 z" fill="var(--paper)" />
+    <path d="M160 192 V154" />
+    <path d="M122 164 q16 -5 30 0 M122 172 q16 -5 30 0 M122 180 q12 -4 22 0" opacity=".6" />
+    <path d="M168 164 q16 -5 30 0 M168 172 q10 -4 18 0" opacity=".6" />
     <!-- mug -->
-    <path d="M272 194 v-24 h20 v24 q-10 4 -20 0 z" fill="var(--paper)" />
-    <path d="M292 175 q10 0 9 8 q-1 6 -9 6" />
-    <path d="M278 162 q-4 -6 1 -11 q4 -5 -1 -10 M286 162 q-4 -6 1 -11 q4 -5 -1 -10" opacity=".5" />
+    <path d="M214 194 v-28 h22 v28 q-11 4 -22 0 z" fill="var(--paper)" />
+    <path d="M236 172 q10 0 9 9 q-1 7 -9 7" />
+    <path d="M220 158 q-4 -6 1 -11 q4 -5 -1 -10 M229 158 q-4 -6 1 -11 q4 -5 -1 -10" opacity=".5" />
+    <!-- plant -->
+    <path d="M24 194 l3 -20 h22 l3 20 z" fill="var(--paper)" />
+    <path d="M38 174 q-2 -22 -14 -36 M38 174 q2 -26 16 -42 M38 174 q0 -18 -2 -30" />
+    <path d="M24 138 q-8 -4 -6 -12 q8 2 6 12 z M54 132 q2 -9 10 -10 q0 9 -10 10 z M36 144 q-6 -6 -2 -13 q6 5 2 13 z M31 156 q-9 -1 -11 -8 q8 0 11 8 z M45 152 q6 -6 12 -4 q-4 7 -12 4 z" fill="var(--leaf)" />
   </g>
+  <!-- little sparkles -->
   <g fill="currentColor" opacity=".55">
-    <circle cx="206" cy="102" r="1.6" /><circle cx="228" cy="86" r="1.1" /><circle cx="174" cy="80" r="1.3" />
+    <circle cx="180" cy="70" r="1.6" /><circle cx="200" cy="52" r="1.1" /><circle cx="160" cy="44" r="1.3" />
   </g>
 </svg>
-<canvas aria-hidden="true"></canvas>
-</div>
 <style>
-  .illo-wrap { position: relative; cursor: pointer; }
-  .illo { display: block; width: 100%; height: auto; color: var(--accent); --glow: color-mix(in srgb, var(--accent) 25%, var(--paper)); --leaf: color-mix(in srgb, #8f9a4c 40%, var(--paper)); }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; image-rendering: pixelated; }
+  .illo { width: 100%; height: auto; color: var(--accent); --glow: color-mix(in srgb, var(--accent) 25%, var(--paper)); --leaf: color-mix(in srgb, #8f9a4c 40%, var(--paper)); }
 </style>
-<script>
-  const wrap = document.querySelector<HTMLElement>('.illo-wrap')!;
-  const svg = wrap.querySelector('svg')!;
-  const canvas = wrap.querySelector('canvas')!;
-  const g = canvas.getContext('2d')!;
-  let img: HTMLImageElement | null = null;
-  let t = 0, target = 0, frame = 0, run = 0;
-
-  // An SVG drawn as an image can't see page styles, so copy the colors onto a clone.
-  function snapshot(w: number, h: number) {
-    const copy = svg.cloneNode(true) as SVGSVGElement;
-    const from = svg.querySelectorAll('*');
-    copy.querySelectorAll<SVGElement>('*').forEach((el, i) => {
-      const s = getComputedStyle(from[i]);
-      el.setAttribute('fill', s.fill);
-      el.setAttribute('stroke', s.stroke);
-    });
-    copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    copy.setAttribute('width', String(w));
-    copy.setAttribute('height', String(h));
-    const image = new Image();
-    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(copy));
-    return image;
-  }
-
-  function paint() {
-    if (!img) return;
-    const block = 1 + t * 5; // size of one pixel block, in CSS pixels
-    canvas.width = Math.max(1, Math.round(wrap.clientWidth / block));
-    canvas.height = Math.max(1, Math.round(wrap.clientHeight / block));
-    // Thin lines fade when shrunk, so stack a few draws to keep the color.
-    for (let i = 0; i <= Math.round(t * 2); i++) g.drawImage(img, 0, 0, canvas.width, canvas.height);
-    canvas.style.display = t ? 'block' : 'none';
-    svg.style.visibility = t ? 'hidden' : '';
-  }
-
-  function step() {
-    t = target > t ? Math.min(target, t + 0.1) : Math.max(target, t - 0.1);
-    paint();
-    frame = t === target ? 0 : requestAnimationFrame(step);
-  }
-
-  async function go(to: number) {
-    target = to;
-    const id = ++run;
-    if (to && t === 0) {
-      const next = snapshot(wrap.clientWidth * 2, wrap.clientHeight * 2);
-      await next.decode();
-      if (id !== run) return;
-      img = next;
-    }
-    if (!frame) frame = requestAnimationFrame(step);
-  }
-
-  wrap.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') go(1); });
-  wrap.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(0); });
-  wrap.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') go(target ? 0 : 1); });
-</script>
