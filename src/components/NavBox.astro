@@ -4,8 +4,8 @@
 import { site } from '../data/site';
 const pages = [
   { label: 'home', href: '/' },
-  { label: 'work', href: '/work' },
-  { label: 'blog', href: '/blog' },
+  { label: 'work', href: '/work/' },
+  { label: 'blog', href: '/blog/' },
 ];
 const icons: Record<string, string> = {
   Email: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M2.5 5h19v14h-19zM3 5.5l9 7.5 9-7.5"/>',
@@ -49,8 +49,9 @@ const icons: Record<string, string> = {
       const here = location.pathname;
       box.querySelectorAll('.pages a').forEach((a) => {
         const to = a.getAttribute('href');
-        const on = to === '/' ? here === '/' : here === to || here.startsWith(to + '/');
-        if (on) a.setAttribute('aria-current', here.replace(/\/$/, '') === to.replace(/\/$/, '') ? 'page' : 'true');
+        const at = here.endsWith('/') ? here : `${here}/`;
+        const on = to === '/' ? at === '/' : at.startsWith(to);
+        if (on) a.setAttribute('aria-current', at === to ? 'page' : 'true');
         else a.removeAttribute('aria-current');
       });
     };

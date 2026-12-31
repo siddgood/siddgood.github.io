@@ -1,6 +1,6 @@
 # Personal website
 
-A small static site built with [Astro](https://astro.build): an About/home page, a Research & Projects page, and a Markdown blog with RSS. Light mode uses an off-white background; dark mode follows the visitor's system setting and has a toggle in the floating nav box (`src/components/NavBox.astro`).
+A small static site built with [Astro](https://astro.build): an About/home page, a Selected work page (research and projects), and a Markdown blog with RSS. Light mode uses an off-white background; dark mode follows the visitor's system setting and has a toggle in the floating nav box (`src/components/NavBox.astro`).
 
 ## Run it locally
 
@@ -19,15 +19,15 @@ npm run build    # outputs static files to dist/
 | Papers and projects | `src/data/projects.ts` |
 | Blog posts (one Markdown file each) | `src/content/blog/` |
 | Colors, fonts, light/dark palettes | `src/styles/global.css` |
-| Home-page drawing | `src/components/Illustration.astro` (or swap in your own image from `public/`) |
+| Home-page drawing | `scripts/draw-bay.mjs` (run it to redraw), shown by `src/components/BayPanorama.astro` |
 | CV | put it at `public/cv.pdf` |
 | Your domain (for RSS) | `astro.config.mjs` → `site` |
 
-Each page has its own accent color (gold for home, teal for research, olive for the blog), set in `global.css`.
+Each page has its own accent color (gold for home, teal for selected work, olive for the blog), set in `global.css`.
 
 ## Fonts
 
-Newsreader (body) and IBM Plex Mono (small bracketed links) from Google Fonts, and Redaction 20 (titles), self-hosted through `@fontsource/redaction-20`.
+Newsreader (body), IBM Plex Mono (tags and small bracketed links) and Redaction 20 (titles). All three are served from the site itself through `@fontsource` packages, so no request goes to Google.
 
 ## New blog post
 

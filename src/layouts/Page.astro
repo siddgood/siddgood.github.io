@@ -3,13 +3,12 @@ import Base from './Base.astro';
 interface Props {
   title: string;
   heading?: string;
-  subtitle?: string;
   accent: 'home' | 'research' | 'blog';
   description?: string;
   plain?: boolean;
   crumbs?: { label: string; href?: string }[];
 }
-const { title, heading = title, subtitle, accent, description, plain, crumbs } = Astro.props;
+const { title, heading = title, accent, description, plain, crumbs } = Astro.props;
 ---
 <Base title={title} accent={accent} description={description} plain={plain}>
   {crumbs && (
@@ -25,11 +24,10 @@ const { title, heading = title, subtitle, accent, description, plain, crumbs } =
   )}
   <header class="page-head rise">
     <h1 class="display">{heading}<span class="dot">.</span></h1>
-    {subtitle && <p class="sub muted">{subtitle}</p>}
   </header>
+  <slot name="head" slot="head" />
   <slot />
 </Base>
 <style>
   .page-head { margin-bottom: 2.25rem; }
-  .sub { margin: 1rem 0 0 0.2rem; font-size: 0.95rem; }
 </style>
