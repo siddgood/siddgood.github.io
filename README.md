@@ -45,6 +45,8 @@ draft: false      # true hides it
 Write here.
 ```
 
+Math works in any post: `$x^2$` inline, `$$ ... $$` on its own line. To use a component in a post (like the interactive drawings in `src/components/nn/`), name the file `.mdx` and import it at the top.
+
 ## Deploying
 
 Every push to `main` builds the site and publishes it to GitHub Pages via `.github/workflows/deploy.yml`. In the repo's Settings → Pages, the source must be set to "GitHub Actions".
