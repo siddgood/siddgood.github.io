@@ -27,22 +27,6 @@ body[data-accent='blog'] { --accent: #8f9a4c; }
 :root[data-theme='dark'] body[data-accent='research'] { --accent: #6cb8ad; }
 :root[data-theme='dark'] body[data-accent='blog'] { --accent: #b3bd72; }
 
-.controls { position: absolute; top: 18px; right: 20px; display: flex; align-items: baseline; gap: 16px; }
-.size-switch { display: flex; align-items: baseline; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.size-switch button { background: none; border: 0; cursor: pointer; padding: 5px; font: inherit; color: inherit; }
-.size-switch button:hover { color: var(--accent); }
-.size-switch button[aria-pressed='true'] { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.size-switch button[data-size='16'] { font-size: 11px; }
-.size-switch button[data-size='17'] { font-size: 14px; }
-.size-switch button[data-size='18'] { font-size: 17px; }
-
-.theme-toggle {
-  background: none; border: 0; cursor: pointer; padding: 5px;
-  font-family: var(--mono); font-size: 12px; color: var(--muted);
-}
-.theme-toggle:hover { color: var(--accent); }
-.theme-toggle::before { content: '['; } .theme-toggle::after { content: ']'; }
-
 * { box-sizing: border-box; }
 /* All rem sizes follow the text size control: 1rem is 16px at the default 17px body. */
 html { -webkit-text-size-adjust: 100%; font-size: calc(var(--text-size, 17px) * 16 / 17); }
@@ -55,7 +39,7 @@ body {
   line-height: 1.55;
   transition: background-color 0.2s, color 0.2s;
 }
-.wrap { max-width: 760px; margin: 0 auto; padding: 4.5rem 1.5rem 4rem; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 4.5rem 1.5rem 7rem; } /* room at the end for the nav box */
 
 a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--ink); }

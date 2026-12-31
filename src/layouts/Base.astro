@@ -2,6 +2,7 @@
 import '@fontsource/redaction-20/400.css';
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import NavBox from '../components/NavBox.astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -48,40 +49,10 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
   </head>
   <body data-accent={accent} data-plain={plain ? '' : undefined}>
     <div class="load-bar" aria-hidden="true" transition:persist="load-bar"></div>
-    <div class="controls" transition:persist="controls">
-      <div class="size-switch" role="group" aria-label="Text size">
-        {[['16', 'Small'], ['17', 'Medium'], ['18', 'Large']].map(([n, name]) => (
-          <button type="button" data-size={n} aria-label={`${name} text`} title={`${name} text`} aria-pressed={n === '17' ? 'true' : 'false'}>A</button>
-        ))}
-      </div>
-      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">dark</button>
-    </div>
+    <NavBox />
     <div class="wrap">
       <slot />
     </div>
-    <script is:inline>
-      (() => {
-        const btn = document.querySelector('.theme-toggle');
-        const root = document.documentElement;
-        const sizes = document.querySelectorAll('.size-switch button');
-        const mark = (size) => sizes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.size === size)));
-        mark(localStorage.getItem('textSize') || '17');
-        sizes.forEach((b) =>
-          b.addEventListener('click', () => {
-            root.style.setProperty('--text-size', `${b.dataset.size}px`);
-            localStorage.setItem('textSize', b.dataset.size);
-            mark(b.dataset.size);
-          }),
-        );
-        const label = () => (btn.textContent = root.dataset.theme === 'dark' ? 'light' : 'dark');
-        label();
-        btn.addEventListener('click', () => {
-          root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-          localStorage.setItem('theme', root.dataset.theme);
-          label();
-        });
-      })();
-    </script>
     <script>
       // Loading bar: creeps along while the next page loads, then fills and fades.
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
