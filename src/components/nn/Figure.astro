@@ -1,0 +1,185 @@
+---
+import * as draw from './draw';
+
+interface Props {
+  is: 'mlp' | 'neuron' | 'tanh' | 'relu' | 'one-neuron' | 'x-squared' | 'training';
+  caption: string;
+}
+const { is, caption } = Astro.props;
+const still = {
+  mlp: { svg: draw.mlp, wide: true },
+  neuron: { svg: draw.neuron, wide: true },
+  tanh: { svg: () => draw.activation('tanh'), wide: false },
+  relu: { svg: () => draw.activation('ReLU'), wide: false },
+}[is as string];
+const start = draw.nets[is === 'training' ? 'random' : 'ReLU-1'];
+---
+<figure class="nn">
+  {still && <div class={still.wide ? 'scroll' : 'graph'} set:html={still.svg()} />}
+
+  {is === 'one-neuron' && (
+    <nn-one-neuron>
+      <div class="row">
+        <div class="choices" role="group" aria-label="Activation function">
+          <button type="button" data-fn="ReLU" aria-pressed="true">ReLU</button>
+          <button type="button" data-fn="tanh" aria-pressed="false">tanh</button>
+        </div>
+      </div>
+      <label class="slider weight"><span>Weight <i>w</i></span><input type="range" name="w" min="-3" max="3" step="0.1" value="1" /><output>1.0</output></label>
+      <label class="slider bias"><span>Bias <i>b</i></span><input type="range" name="b" min="-3" max="3" step="0.1" value="0" /><output>0.0</output></label>
+      <div class="graph" data-graph set:html={draw.oneNeuron('ReLU', 1, 0)} />
+    </nn-one-neuron>
+  )}
+
+  {(is === 'x-squared' || is === 'training') && (
+    <nn-network data-kind={is}>
+      <div class="row">
+        {is === 'x-squared' ? (
+          <Fragment>
+            <div class="choices" role="group" aria-label="Activation function">
+              <button type="button" data-fn="ReLU" aria-pressed="true">ReLU</button>
+              <button type="button" data-fn="tanh" aria-pressed="false">tanh</button>
+            </div>
+            <div class="choices" role="group" aria-label="Number of neurons">
+              <span>Neurons</span>
+              <button type="button" data-n="1" aria-pressed="true">1</button>
+              <button type="button" data-n="2" aria-pressed="false">2</button>
+              <button type="button" data-n="4" aria-pressed="false">4</button>
+            </div>
+          </Fragment>
+        ) : (
+          <div class="choices" role="group" aria-label="Weights and biases">
+            <button type="button" data-net="random" aria-pressed="true">Random weights</button>
+            <button type="button" data-net="ReLU-4" aria-pressed="false">Good weights</button>
+          </div>
+        )}
+      </div>
+      <label class="slider"><span>Input <i>x</i></span><input type="range" name="x" min="-2" max="2" step="0.1" value="2" /><output>2.0</output></label>
+      <p class="key"><span class="weight">■ Weights</span><span class="bias">■ Biases</span></p>
+      <div class="scroll" data-diagram set:html={draw.network(start, 2)} />
+      <p class="key center">
+        {is === 'x-squared' && <strong>Largest gap from <i>x</i>²: <span data-gap>{draw.largestGap(start).toFixed(2)}</span></strong>}
+        <span><b class="swatch"></b>Network output</span><span><b class="swatch dashed"></b><i>x</i>²</span>
+      </p>
+      <div class="graph" data-graph set:html={is === 'training' ? draw.networkGraph(start, 2, -1, 4) : draw.networkGraph(start, 2)} />
+    </nn-network>
+  )}
+  <figcaption set:html={caption} />
+</figure>
+
+<script>
+  import * as draw from './draw';
+
+  const press = (button: HTMLButtonElement) =>
+    button.parentElement!.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+
+  // Custom elements start themselves whenever they appear, including after an in-site page change.
+  class OneNeuron extends HTMLElement {
+    connectedCallback() {
+      let fn: draw.Fn = 'ReLU';
+      const inputs = [...this.querySelectorAll('input')];
+      const update = () => {
+        const [w, b] = inputs.map((i) => i.valueAsNumber);
+        inputs.forEach((i) => (i.parentElement!.querySelector('output')!.textContent = draw.num(i.valueAsNumber, 1)));
+        this.querySelector('[data-graph]')!.innerHTML = draw.oneNeuron(fn, w, b);
+      };
+      this.oninput = update;
+      this.onclick = (event) => {
+        const button = (event.target as Element).closest<HTMLButtonElement>('button');
+        if (!button) return;
+        fn = button.dataset.fn as draw.Fn;
+        press(button);
+        update();
+      };
+      update();
+    }
+  }
+
+  class Network extends HTMLElement {
+    connectedCallback() {
+      const training = this.dataset.kind === 'training';
+      let fn = 'ReLU';
+      let n = '1';
+      let key = training ? 'random' : 'ReLU-1';
+      const input = this.querySelector('input')!;
+      const update = () => {
+        const net = draw.nets[key];
+        const x = input.valueAsNumber;
+        this.querySelector('output')!.textContent = draw.num(x, 1);
+        this.querySelector('[data-diagram]')!.innerHTML = draw.network(net, x);
+        this.querySelector('[data-graph]')!.innerHTML = training ? draw.networkGraph(net, x, -1, 4) : draw.networkGraph(net, x);
+        const gap = this.querySelector('[data-gap]');
+        if (gap) gap.textContent = draw.largestGap(net).toFixed(2);
+      };
+      this.oninput = update;
+      this.onclick = (event) => {
+        const button = (event.target as Element).closest<HTMLButtonElement>('button');
+        if (!button) return;
+        fn = button.dataset.fn ?? fn;
+        n = button.dataset.n ?? n;
+        key = button.dataset.net ?? `${fn}-${n}`;
+        press(button);
+        update();
+      };
+      update();
+    }
+  }
+
+  if (!customElements.get('nn-one-neuron')) customElements.define('nn-one-neuron', OneNeuron);
+  if (!customElements.get('nn-network')) customElements.define('nn-network', Network);
+</script>
+
+<style is:global>
+  .nn { --blue: #3b6ea8; --orange: #b4470b; --green: #2f7638; margin: 1.8rem 0; }
+  :root[data-theme='dark'] .nn { --blue: #7fb0e6; --orange: #f0955c; --green: #82c589; }
+  .nn figcaption { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; }
+  .nn nn-one-neuron, .nn nn-network { display: block; }
+  .nn .weight { color: var(--orange); fill: var(--orange); }
+  .nn .bias { color: var(--green); fill: var(--green); }
+
+  .nn .row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; margin-bottom: 0.7rem; }
+  .nn .choices { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+  .nn .choices span { color: var(--muted); margin-right: 0.2rem; }
+  .nn button { font: inherit; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 0.2rem 0.7rem; cursor: pointer; }
+  .nn button:hover { border-color: var(--blue); }
+  .nn button[aria-pressed='true'] { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 14%, transparent); }
+  .nn .slider { display: flex; align-items: center; gap: 0.8rem; font-size: 0.9rem; margin: 0.35rem 0; }
+  .nn .slider span { width: 4.8rem; }
+  .nn .slider input { flex: 1; min-width: 0; accent-color: var(--blue); }
+  .nn .slider.weight input { accent-color: var(--orange); }
+  .nn .slider.bias input { accent-color: var(--green); }
+  .nn .slider output { width: 2.4rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .nn .key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.2rem; font-size: 0.85rem; margin: 0.5rem 0; }
+  .nn .key.center { justify-content: center; margin: 1rem 0 0.4rem; }
+  .nn .key strong { font-weight: 600; }
+  .nn .swatch { display: inline-block; width: 1.5rem; border-top: 3px solid var(--blue); vertical-align: middle; margin-right: 0.4rem; }
+  .nn .swatch.dashed { border-top: 2px dashed var(--muted); }
+
+  .nn .scroll { overflow-x: auto; }
+  .nn .scroll svg { min-width: 560px; }
+  .nn .graph { max-width: 560px; margin: 0 auto; }
+  .nn svg { display: block; width: 100%; height: auto; font-family: var(--serif); font-size: 15px; }
+  .nn text { fill: var(--ink); }
+  .nn text.weight, .nn tspan.weight { fill: var(--orange); font-weight: 600; }
+  .nn text.bias, .nn tspan.bias { fill: var(--green); font-weight: 600; }
+  .nn text.quiet { fill: var(--muted); }
+  .nn text.strong { font-weight: 600; }
+  .nn text.title { font-size: 17px; }
+  .nn text.big { font-size: 22px; }
+  .nn .var { font-style: italic; }
+  .nn .sub { font-size: 10px; }
+  .nn .edge { stroke: var(--muted); stroke-width: 1; opacity: 0.65; }
+  .nn .arrow { fill: var(--muted); }
+  .nn .band { fill: var(--code-bg); }
+  .nn .band.blue { fill: color-mix(in srgb, var(--blue) 11%, transparent); }
+  .nn .node { fill: var(--paper); stroke: var(--muted); stroke-width: 1.3; }
+  .nn .node.blue { stroke: var(--blue); }
+  .nn .node.orange { stroke: var(--orange); }
+  .nn .node.green { stroke: var(--green); }
+  .nn .heat { fill: var(--blue); }
+  .nn .grid { stroke: var(--rule); stroke-width: 1; }
+  .nn .axis { stroke: var(--muted); stroke-width: 1; }
+  .nn .line { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; }
+  .nn .target { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 5; }
+  .nn .dot { fill: var(--blue); }
+</style>
