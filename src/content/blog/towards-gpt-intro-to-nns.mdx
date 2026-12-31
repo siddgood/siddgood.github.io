@@ -37,11 +37,11 @@ It looks trivial, but getting a NN to represent it is a good way to see what eac
 
 A NN can take on many different architectures. For LLMs, the NN architecture is a “decoder-only transformer.” However, there are many other [flavors](https://en.wikipedia.org/wiki/Types_of_artificial_neural_networks); each is designed for different types of problems (regression, generating text, image classification, etc.). Regardless of the architecture, a NN takes in inputs, applies many mathematical transformations, and produces outputs.
 
-#### Feed-Forward Networks
+### Feed-Forward Networks
 
 Before we get to the transformer NN architecture, we need to understand the *feed-forward network (FFN)*. An FFN is a class of NNs where data moves in one direction only; there are no loops or recurrence. It’s the simplest form of a NN.
 
-##### Multi-Layer Perceptron
+#### Multi-Layer Perceptron
 
 More specifically, we will be talking about the *multi-layer perceptron (MLP)*, a type of FFN with an *input layer*, one or more *hidden layers*, and an *output layer*, where every neuron in one layer is fully connected to all the neurons in the next layer. All MLPs are FFNs but not all FFNs are MLPs.
 
@@ -62,7 +62,7 @@ $$
 
 where $f(\dots)$ represents the NN that we want to train.
 
-##### Counting the Parameters
+#### Counting the Parameters
 
 So what is actually inside of our MLP, $f(\dots)$? Every arrow in the image above is a *weight*, which multiplies the number passing through it, and every neuron in the hidden and output layers also has its own *bias* (the “+ b” in the image), which gets added to the result. These are just numbers, and together they make up the *parameters* of the NN. For now, we can count them layer by layer:
 
@@ -76,7 +76,7 @@ $$
 
 The input layer has no parameters; it just holds the input. So, this small MLP is a function with 41 numbers we can adjust. LLMs have billions of these, but they work the same way.
 
-##### Anatomy of a Neuron
+## Anatomy of a Neuron
 
 A single neuron takes the following form:
 
@@ -110,7 +110,7 @@ $$
 
 Here, the 2 gets squashed down to about 0.96. If the bias was $-2$ instead of 0.5, we would have $-0.5$ before the activation and the neuron would output about $-0.46$. Same inputs and same weights, but a different output. That’s all a single neuron does: multiply, add, and apply the activation function.
 
-##### Inspecting Another Activation Function: ReLU
+### Inspecting Another Activation Function: ReLU
 
 Another common activation function is *ReLU*, which keeps positive numbers as they are and turns negative numbers into 0:
 
@@ -126,9 +126,9 @@ tanh is a smooth “S” shape that flattens out at both ends, while ReLU is two
 
 Try to match the dashed curve before moving on; I’ll come back to this.
 
-##### Why the Non-Linearity of Activation Functions Matters
+### Why Non-Linearity Matters
 
-The reason NNs are so expressive is the combination of an *affine transformation* and a *non-linearity* applied to the input.
+The reason NNs are so expressive is the combination of an *affine transformation* and a *non-linear activation function* applied to the input.
 
 It’s easy to gloss over the activation function, but without it, adding more layers doesn’t buy us anything. Suppose we stack two layers and skip the activation function:
 
@@ -140,11 +140,11 @@ The two layers collapse into one. For example, if the first layer computes $2x +
 
 This is a problem for our running example. $y = x^2$ passes through $(-1, 1)$, $(0, 0)$, and $(1, 1)$, and no single *line* can go through all three points. To get a *curve*, we need the activation function.
 
-### Building *x*² with One Layer
+## Building *x*² with One Layer
 
 Now, let’s build $y = x^2$. I’ll only use one hidden layer, so there are two things to choose: the activation function and how many neurons to put side by side. The output neuron just takes a weighted sum of the hidden neurons and adds a bias.
 
-#### Starting with One Neuron
+### Starting with One Neuron
 
 I originally thought that a single ReLU would be enough to represent $x^2$. It isn’t! If you tried to match the dashed curve with the slider above, you’ve already seen this. tanh doesn’t work either.
 
@@ -154,7 +154,7 @@ The reason is that both functions only ever go in one direction. As $x$ increase
 
 Each box is one neuron, and the shading shows how large its output is. Start with one ReLU, add neurons, and then switch to tanh.
 
-#### Adding More ReLUs
+### Adding More ReLUs
 
 One ReLU gives us the right side of the curve but nothing on the left. So, we add a second one that faces the other way:
 
@@ -170,7 +170,7 @@ $$
 
 Now we hit $x^2$ exactly at $-2$, $-1$, $0$, $1$, and $2$, and we’re never off by more than 0.25 in between. ReLU builds the curve out of *straight pieces*, and more neurons means more (and shorter) pieces.
 
-#### Switching to tanh
+### Switching to tanh
 
 With tanh, two neurons already get us very close:
 
@@ -182,9 +182,9 @@ Between $-2$ and $2$, each neuron only uses the bottom half of its “S,” whic
 
 This doesn’t mean that tanh is better than ReLU. It just happens to already be curved, like $x^2$. If we wanted the “V” shape instead, two ReLUs would match it perfectly and tanh could only get close.
 
-#### What Does This Tell Us?
+### What Makes a NN Expressive?
 
-This is what people mean by the *expressivity* of a NN: the range of functions it can represent. In our single layer, it comes from two things:
+The *expressivity* of a NN is the range of functions it can represent. In our single layer, it comes from two things:
 
 - The *activation function* decides what our building blocks look like (straight pieces or smooth curves).
 - The *number of neurons* decides how many building blocks we have to work with.
@@ -193,7 +193,7 @@ One caveat is that this only works between $-2$ and $2$. Outside of that range, 
 
 Also, I worked out all of these weights and biases ahead of time for illustrative purposes. That’s easy for $x^2$, but nobody can do that for a complicated function like “predict the next word” for LLMs. This is where NN training comes in.
 
-### Training (a.k.a. “Teaching”) a NN
+## Training (a.k.a. “Teaching”) a NN
 
 Initially, a NN is dumb. Its weights are *randomly initialized*, meaning they start out as random numbers. You can pass an input $x$ and it will spit out a random output $y$. However, this might not be the $y$ you want.
 
