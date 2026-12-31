@@ -52,6 +52,8 @@ const icons: Record<string, string> = {
     };
     markPage();
     document.addEventListener('astro:after-swap', markPage);
+    // After a mouse click, let go of the link so the keyboard focus ring doesn't show up on it later.
+    box.querySelector('.pages').addEventListener('click', (e) => { if (e.detail) document.activeElement?.blur(); });
 
     const open = box.querySelector('.size-open');
     const panel = box.querySelector('.size-switch');
@@ -103,8 +105,10 @@ const icons: Record<string, string> = {
   .navbox svg { display: block; width: 15px; height: 15px; }
   .navbox .pages a { position: relative; }
   .navbox .pages a + a::before { content: ''; position: absolute; left: -1.5px; top: calc(50% - 0.5px); width: 3px; height: 3px; border-radius: 50%; background: var(--muted); opacity: 0.6; }
-  .navbox .pages a[aria-current] { color: var(--ink); }
-  .navbox .pages a[aria-current]::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 11px; height: 2px; background: var(--accent); }
+  /* The page you're on, in that page's color; the stroke thickens the word without shifting its neighbors. */
+  .navbox .pages a[aria-current] { color: color-mix(in srgb, var(--accent) 85%, var(--ink)); -webkit-text-stroke: 0.35px currentColor; }
+  :root[data-theme='dark'] .navbox .pages a[aria-current] { color: var(--accent); }
+  .navbox .pages a[aria-current]::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 9px; height: 3px; border-radius: 2px; background: var(--accent); }
   .navbox .size-open[aria-expanded='true'] { color: var(--accent); }
   :root:not([data-theme='dark']) .navbox .sun, :root[data-theme='dark'] .navbox .moon { display: none; }
 
