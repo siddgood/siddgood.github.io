@@ -87,9 +87,6 @@ h2 { font-weight: 500; font-size: 1.3rem; margin: 2.75rem 0 1rem; }
 .tag { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); margin-left: 0.5rem; }
 .muted { color: var(--muted); }
 
-footer.site { margin-top: 4rem; font-size: 0.8rem; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-footer.site a { color: var(--muted); }
-
 /* Page changes, except to blog posts (data-plain): a thin loading bar, then content rises in one row after another.
    --i is a row's place in the order; late rows share a delay so nothing lags. */
 .load-bar {
