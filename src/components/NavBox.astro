@@ -40,6 +40,10 @@ const icons: Record<string, string> = {
   (() => {
     const root = document.documentElement;
     const box = document.querySelector('.navbox');
+    // The box survives page changes, so set it up only once. A page from another version of the
+    // site runs this again, and doubled clicks would cancel each other out.
+    if (box.dataset.ready) return;
+    box.dataset.ready = 'true';
     // Mark the page you're on; the box itself survives page changes.
     const markPage = () => {
       const here = location.pathname;

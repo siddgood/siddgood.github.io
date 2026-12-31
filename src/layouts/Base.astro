@@ -58,6 +58,15 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       const bar = () => document.querySelector<HTMLElement>('.load-bar');
       let loading = false;
+      // Browsers may keep pages for 10 minutes. Check for a newer copy before each page change,
+      // so an update never mixes old and new pages.
+      document.addEventListener('astro:before-preparation', (event) => {
+        const load = event.loader;
+        event.loader = async () => {
+          await fetch(event.to, { cache: 'no-cache', signal: event.signal }).catch(() => {});
+          await load();
+        };
+      });
       document.addEventListener('astro:before-preparation', (event) => {
         const el = bar();
         const toPost = /^\/blog\/[^/]/.test(event.to.pathname); // posts open plainly
