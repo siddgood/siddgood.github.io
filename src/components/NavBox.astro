@@ -66,6 +66,26 @@ const icons: Record<string, string> = {
       open.focus();
     });
 
+    // While reading a post the box slides away on the way down, and comes back
+    // after a small scroll up or near the end of the page.
+    let last = scrollY;
+    let turned = scrollY; // where the current scroll direction began
+    const onScroll = () => {
+      const end = root.scrollHeight - innerHeight;
+      const y = Math.min(Math.max(scrollY, 0), end); // ignore overscroll bounce
+      if (y !== last && y > last !== last > turned) turned = last;
+      last = y;
+      const post = 'plain' in document.body.dataset;
+      if (!post || y < 80 || end - y < 120 || turned - y > 24) box.classList.remove('away');
+      else if (y - turned > 24 && panel.hidden) box.classList.add('away');
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('astro:after-swap', () => {
+      box.classList.remove('away');
+      last = turned = scrollY;
+    });
+    // end of scroll behavior
+
     const sizes = panel.querySelectorAll('button');
     const markSize = (size) => sizes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.size === size)));
     markSize(localStorage.getItem('textSize') || '17');
@@ -84,31 +104,36 @@ const icons: Record<string, string> = {
 <style is:global>
   .navbox {
     position: fixed; z-index: 5; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
-    display: flex; align-items: center; height: 48px; padding: 0 14px;
+    display: flex; align-items: center; height: 54px; padding: 0 16px;
     border: 1px solid var(--rule); border-radius: 999px;
     background: color-mix(in srgb, var(--paper) 94%, transparent);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     box-shadow: 0 4px 20px rgb(60 45 20 / 0.12);
-    font-size: 15px; line-height: 1; white-space: nowrap; /* stays put at every text size */
+    font-size: 17px; line-height: 1; white-space: nowrap; /* stays put at every text size */
   }
   :root[data-theme='dark'] .navbox { background: color-mix(in srgb, var(--code-bg) 94%, transparent); box-shadow: 0 4px 20px rgb(0 0 0 / 0.35); }
 
+  .navbox { transition: transform 0.3s ease; }
+  /* Tabbing to a link brings the box back even while it's away. */
+  .navbox.away:not(:has(:focus-visible)) { transform: translate(-50%, calc(100% + 50px + env(safe-area-inset-bottom))); }
+  @media (prefers-reduced-motion: reduce) { .navbox { transition: none; } }
+
   .navbox .group { display: flex; align-items: center; height: 100%; }
   .navbox .group + .group { margin-left: 9px; padding-left: 9px; position: relative; }
-  .navbox .group + .group::before { content: ''; position: absolute; left: 0; top: 16px; height: 16px; border-left: 1px solid var(--rule); }
+  .navbox .group + .group::before { content: ''; position: absolute; left: 0; top: calc(50% - 9px); height: 18px; border-left: 1px solid var(--rule); }
   .navbox :is(a, button) {
-    display: flex; align-items: center; height: 100%; padding: 0 9px; margin: 0; border: 0; background: none; cursor: pointer;
+    display: flex; align-items: center; height: 100%; padding: 0 10px; margin: 0; border: 0; background: none; cursor: pointer;
     font: inherit; color: var(--muted); text-decoration: none; transition: color 0.15s;
   }
   @media (hover: hover) { .navbox :is(a, button):hover { color: var(--ink); -webkit-text-stroke: 0.35px currentColor; } }
   .navbox :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 12px; }
-  .navbox svg { display: block; width: 15px; height: 15px; }
+  .navbox svg { display: block; width: 17px; height: 17px; }
   .navbox .pages a { position: relative; }
   .navbox .pages a + a::before { content: ''; position: absolute; left: -1.5px; top: calc(50% - 0.5px); width: 3px; height: 3px; border-radius: 50%; background: var(--muted); opacity: 0.6; }
   /* The page you're on, in that page's color; the stroke thickens the word without shifting its neighbors. */
   .navbox .pages a[aria-current] { color: color-mix(in srgb, var(--accent) 85%, var(--ink)); -webkit-text-stroke: 0.35px currentColor; }
   :root[data-theme='dark'] .navbox .pages a[aria-current] { color: var(--accent); }
-  .navbox .pages a[aria-current]::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 9px; height: 3px; border-radius: 2px; background: var(--accent); }
+  .navbox .pages a[aria-current]::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 11px; height: 3px; border-radius: 2px; background: var(--accent); }
   .navbox .size-open[aria-expanded='true'] { color: var(--accent); }
   :root:not([data-theme='dark']) .navbox .sun, :root[data-theme='dark'] .navbox .moon { display: none; }
 
@@ -124,14 +149,21 @@ const icons: Record<string, string> = {
   .navbox .size-switch button[data-size='17'] { font-size: 15px; }
   .navbox .size-switch button[data-size='18'] { font-size: 18px; }
 
-  @media (max-width: 430px) {
-    .navbox { padding: 0 8px; font-size: 14px; }
+  @media (max-width: 500px) {
+    .navbox { height: 52px; padding: 0 8px; font-size: 15px; }
+    .navbox svg { width: 16px; height: 16px; }
     .navbox :is(a, button) { padding: 0 7px; }
     .navbox .pages a[aria-current]::after { left: 7px; right: 7px; }
     .navbox .group + .group { margin-left: 5px; padding-left: 5px; }
   }
+  @media (max-width: 380px) {
+    .navbox { padding: 0 6px; font-size: 14.5px; }
+    .navbox :is(a, button) { padding: 0 6px; }
+    .navbox .pages a[aria-current]::after { left: 6px; right: 6px; }
+  }
   @media (max-width: 350px) {
-    .navbox { padding: 0 5px; }
+    .navbox { padding: 0 5px; font-size: 14px; }
+    .navbox svg { width: 15px; height: 15px; }
     .navbox :is(a, button) { padding: 0 5px; }
     .navbox .pages a[aria-current]::after { left: 5px; right: 5px; }
     .navbox .group + .group { margin-left: 3px; padding-left: 3px; }
