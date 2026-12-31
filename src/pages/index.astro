@@ -12,16 +12,10 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
 <Base accent="home">
   <header class="top rise">
     <h1 class="display">{site.name}<span class="dot">.</span></h1>
-    <nav class="nav">
-      <a href={site.cv} data-astro-reload data-astro-prefetch="false">CV</a><span class="sep">/</span><a href="/work">selected work</a><span class="sep">/</span><a href="/blog">blog</a>
-    </nav>
   </header>
 
   <section class="intro rise" style="--i: 1">
     <div class="about">
-      <div class="brackets">
-        {site.links.map((l) => <a href={l.href}>{l.label}</a>)}
-      </div>
       <p>
         Hi! I'm {site.shortName}. This is a placeholder bio: one or two sentences on what you do and where,
         and the people you work with or learn from, <a href="#">linked like this</a>.
@@ -59,12 +53,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
 </Base>
 
 <style>
-  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.55rem; }
-  .nav { font-size: 0.85rem; padding-bottom: 0.6rem; }
-  .nav a { color: var(--ink); }
-  .nav a:hover { color: var(--accent); }
-  .sep { color: var(--accent); margin: 0 0.55rem; }
-  .about .brackets { margin-bottom: 2.05rem; } /* with .top, evens the visible gaps above and below the links */
+  .top { margin-bottom: 1.9rem; }
   .about p { margin: 0 0 0.85rem; }
   .updates, .recent { list-style: none; padding: 0; margin: 0; }
   .updates li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 0.2rem 0; }
@@ -72,8 +61,6 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
   .recent li { display: flex; align-items: baseline; gap: 0.25rem; padding: 0.15rem 0; }
   .recent .date { margin-left: auto; font-size: 0.8rem; white-space: nowrap; padding-left: 1rem; }
   @media (max-width: 640px) {
-    .top { row-gap: 1.75rem; }
-    .nav { padding-bottom: 0.4rem; }
     .updates li { grid-template-columns: 1fr; gap: 0; }
   }
 </style>

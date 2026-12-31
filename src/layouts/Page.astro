@@ -9,9 +9,10 @@ interface Props {
   plain?: boolean;
   crumbs?: { label: string; href?: string }[];
 }
-const { title, heading = title, subtitle, accent, description, plain, crumbs = [{ label: title.toLowerCase() }] } = Astro.props;
+const { title, heading = title, subtitle, accent, description, plain, crumbs } = Astro.props;
 ---
 <Base title={title} accent={accent} description={description} plain={plain}>
+  {crumbs && (
   <nav class="crumbs rise" aria-label="Breadcrumb">
     <a href="/">home</a>
     {crumbs.map((c) => (
@@ -21,6 +22,7 @@ const { title, heading = title, subtitle, accent, description, plain, crumbs = [
       </>
     ))}
   </nav>
+  )}
   <header class="page-head rise">
     <h1 class="display">{heading}<span class="dot">.</span></h1>
     {subtitle && <p class="sub muted">{subtitle}</p>}

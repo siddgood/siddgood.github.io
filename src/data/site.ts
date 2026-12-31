@@ -4,6 +4,7 @@ export const site = {
   shortName: 'Sidd',
   description: 'Personal website: about, projects & research, and a blog.',
   cv: '/cv.pdf', // drop your CV into public/cv.pdf
+  navbox: (process.env.NAVBOX ?? 'bottom') as 'bottom' | 'top', // where the floating nav box sits
   links: [
     { label: 'Email', href: 'mailto:sidd.kumaran@berkeley.edu' },
     { label: 'GitHub', href: 'https://github.com/siddgood' },
