@@ -1,6 +1,6 @@
 # Personal website
 
-A small static site built with [Astro](https://astro.build): an About/home page, a Research & Projects page, and a Markdown blog with RSS. Light mode uses an off-white background; dark mode follows the visitor's system setting and has a toggle in the top-right corner.
+A small static site built with [Astro](https://astro.build): an About/home page, a Research & Projects page, and a Markdown blog with RSS. Light mode uses an off-white background; dark mode follows the visitor's system setting and has a toggle in the floating nav box (`src/components/NavBox.astro`).
 
 ## Run it locally
 
