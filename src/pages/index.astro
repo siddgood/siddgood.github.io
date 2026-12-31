@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Divider from '../components/Divider.astro';
+import BayPanorama from '../components/BayPanorama.astro';
 import { site, updates } from '../data/site';
 import { getCollection } from 'astro:content';
 
@@ -37,7 +37,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
     </div>
   </section>
 
-  <div class="rise" style="--i: 2"><Divider /></div>
+  <div class="rise" style="--i: 2"><BayPanorama /></div>
 
   <section>
     <h2 class="rise" style="--i: 3">Updates</h2>
