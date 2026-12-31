@@ -100,7 +100,7 @@ const icons: Record<string, string> = {
     display: flex; align-items: center; height: 100%; padding: 0 9px; margin: 0; border: 0; background: none; cursor: pointer;
     font: inherit; color: var(--muted); text-decoration: none; transition: color 0.15s;
   }
-  .navbox :is(a, button):hover { color: var(--accent); }
+  @media (hover: hover) { .navbox :is(a, button):hover { color: var(--ink); -webkit-text-stroke: 0.35px currentColor; } }
   .navbox :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 12px; }
   .navbox svg { display: block; width: 15px; height: 15px; }
   .navbox .pages a { position: relative; }
